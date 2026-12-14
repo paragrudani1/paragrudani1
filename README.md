@@ -1,8 +1,24 @@
 <img src="./art/night-shift.png" width="100%" alt="Parag Rudani, backend engineer. A pixel-art desk overlooking a city at night.">
 
-I build **messaging and billing systems** for businesses that talk to customers on WhatsApp, Instagram, and Messenger. I care about what happens when messages arrive late, payments get retried, or a phone number changes hands.
+Hi, I’m **Parag Rudani**. I build the software behind business conversations, from the chat window a support agent sees to the queues, databases, and AI models behind it.
 
-## Projects you can explore
+In 2022, I changed one line of React. When a customer’s name was missing, the chat header would show their phone number.
+
+Four years later, I was working on a harder version of the same question. **When that number belongs to someone new, whose conversation is it?**
+
+My call was to let the number move and keep the messages with their original owner. I’d rather give a returning customer a duplicate contact record than give a stranger their chat history.
+
+I still enjoy building interfaces. These days, the part that keeps me curious is everything that has to go right for a single line of text to be trustworthy.
+
+## What I work on
+
+**Messaging across WhatsApp, Instagram, and Messenger.** I work on the full path from an incoming webhook to a conversation in a shared inbox. That includes customer identity, real-time updates, campaign scheduling, and the background jobs that handle late or repeated events.
+
+**Billing and payments.** A message can be accepted now, delivered hours later, or fail altogether. I work out when to reserve funds, when to settle a charge, and what to do when two events disagree. I use load tests to check both how fast the system runs and whether every wallet still balances.
+
+**Applied AI.** If a bot says “I’ve passed this to a teammate,” someone should actually have the ticket. I work on the retrieval, tool calls, and evaluations that connect what an agent says to what it did. I also build creative tools that use language and vision models to plan social content and select visual references.
+
+## My own projects
 
 <table>
 <tr>
@@ -11,7 +27,7 @@ I build **messaging and billing systems** for businesses that talk to customers 
 
 **[Replyly](https://github.com/paragrudani1/replyly)** &nbsp; `Kotlin` `Android`
 
-AI drafts three replies above your keyboard. Only you can send one.
+I wanted a writing assistant that sounded like me. Replyly drafts three replies above my keyboard, then tracks how much I edit them so I can compare prompts. I still press Send.
 
 [The no-send rule](https://github.com/paragrudani1/replyly/blob/main/app/src/test/kotlin/com/paragrudani/replyly/invariants/InvariantsTest.kt) · [A chat full of “ok”](https://github.com/paragrudani1/replyly/blob/main/app/src/test/kotlin/com/paragrudani/replyly/history/HistoryMergePropertyTest.kt)
 
@@ -23,7 +39,7 @@ AI drafts three replies above your keyboard. Only you can send one.
 
 **[Shotkeeper](https://github.com/paragrudani1/shotkeeper)** &nbsp; `Swift` `macOS`
 
-Find a screenshot by typing a few words you remember seeing in it. Shotkeeper handles the naming and indexing.
+I can remember the error message in a screenshot long after I’ve forgotten the filename. Shotkeeper combines vision models, on-device text recognition, and full-text search so I can find it again.
 
 [The search index](https://github.com/paragrudani1/shotkeeper/blob/main/Sources/ShotkeeperCore/Index/ScreenshotIndex.swift) · [Filename collisions](https://github.com/paragrudani1/shotkeeper/blob/main/Sources/ShotkeeperCore/Files/NoReplaceRename.swift)
 
@@ -35,7 +51,7 @@ Find a screenshot by typing a few words you remember seeing in it. Shotkeeper ha
 
 **[BillKhata](https://github.com/paragrudani1/bill-khata)** &nbsp; `TypeScript` `SQLite`
 
-Indian shopkeepers can issue GST invoices even when the internet goes down.
+A shopkeeper can make the first sale before setting up a catalog. BillKhata learns items and prices as they bill, stores amounts in paise, and creates GST invoices offline.
 
 [How the app counts in paise](https://github.com/paragrudani1/bill-khata/blob/main/src/utils/money.ts)
 
@@ -43,35 +59,40 @@ Indian shopkeepers can issue GST invoices even when the internet goes down.
 </tr>
 </table>
 
-## What I look for in a code review
+## How I work with AI
 
-I use coding agents to explore designs and write patches. Here are three questions I ask before shipping.
+I often have one agent implement a change and another review it with fresh context. My part is deciding which trade-offs matter to the customer, questioning the proposed design, and looking for a test that could prove us wrong.
+
+When I catch myself repeating an instruction, I look for a way to turn it into a check. For example, before an agent can reply “fixed in this commit” on a pull request, our review tooling verifies that the commit is actually on the remote branch.
 
 <details>
-<summary><strong>A phone number changes hands. What moves with it?</strong></summary>
+<summary><strong>One debugging lesson I keep coming back to</strong></summary>
 
-The number can move. The customer's conversation history stays with the customer.
+A request locked a database row on one connection, then tried to save it on another. The save waited for the lock. The first connection waited for the save.
 
-A phone match alone is weak evidence that two people are the same. I'd rather keep two records for a returning customer than give a stranger access to someone's messages.
+The tests passed because they wrapped everything in one transaction. The test setup had quietly removed the second connection.
+
+The regression test needed committed data, two connections, and a deadline. Now when I see a long list of passing tests, I ask myself, **“What did the test setup make impossible?”**
 
 </details>
 
-<details>
-<summary><strong>How can a passing test hide a database lock?</strong></summary>
+## What I write about
 
-One connection locks a row. A second connection tries to save it. The first is waiting for the save to finish before it can release the lock.
+I write about AI, databases, and the kind of engineering judgment I look for in teammates.
 
-Put the entire test inside one shared transaction and the second connection disappears. The test I want uses committed fixtures, separate connections, and a deadline. It should fail on the original code.
+- [Where I look when an AI agent fails in production](https://www.linkedin.com/posts/parag-rudani_aiagents-distributedsystems-softwareengineering-activity-7507662749372493824-EXGB)
+- [Why a bigger database connection pool can make requests slower](https://www.linkedin.com/posts/parag-rudani_databaseengineering-backendengineering-activity-7511039917678833664-y4Ws)
+- [What a vector search can miss, and how to measure it](https://www.linkedin.com/posts/parag-rudani_vectorsearch-rag-aiengineering-activity-7511613695735812096-tEK6)
+- [Why I value engineers who question the feature request](https://www.linkedin.com/posts/parag-rudani_i-used-to-think-that-the-perfect-hire-was-activity-7427570059578929154-MyHm)
 
-</details>
+## Tools I reach for
 
-<details>
-<summary><strong>A payment request timed out. Would you retry it?</strong></summary>
+| Area | Tools and techniques |
+| --- | --- |
+| APIs and real-time systems | TypeScript, Node.js, AdonisJS, Python, FastAPI, WebSockets |
+| Data and background jobs | PostgreSQL, Redis, Bull, SQLite, SQLAlchemy, schema migrations |
+| Applied AI | Google ADK, LiteLLM, retrieval-augmented generation (RAG), embeddings, pgvector, prompt evaluation |
+| Web, mobile, and desktop | React, React Native, Expo, Kotlin, Swift |
+| Delivery and observability | Google Cloud, Docker, GitHub Actions, OpenTelemetry, SigNoz, k6 |
 
-A timeout tells me the caller stopped waiting. The charge might already have gone through.
-
-Before retrying, I'd check whether the provider can recognize the same operation. Then I'd test the awkward case where the charge succeeds, the response gets lost, and the customer taps Pay again. The ledger should show one charge.
-
-</details>
-
-**Backend toolkit** &nbsp; TypeScript · Node.js · Python · PostgreSQL · Redis · Docker · Google Cloud
+Building an AI product? [Tell me on LinkedIn](https://www.linkedin.com/in/parag-rudani/) about the first thing you decided the model **wasn’t allowed to do**. For Replyly, it was pressing Send.
