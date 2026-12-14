@@ -1,14 +1,14 @@
 <img src="./art/night-shift.png" width="100%" alt="Parag Rudani, backend engineer. A pixel-art desk overlooking a city at night.">
 
-Hi, I’m **Parag Rudani**. I build the software behind business conversations, from the chat window a support agent sees to the queues, databases, and AI models behind it.
+Hi, I’m **Parag Rudani**. I build messaging systems, billing infrastructure, and AI agents. Occasionally, I spend three days automating an eight-minute task.
+
+It’ll pay for itself in 180 runs. I’ve automated that calculation too.
 
 In 2022, I changed one line of React. When a customer’s name was missing, the chat header would show their phone number.
 
 Four years later, I was working on a harder version of the same question. **When that number belongs to someone new, whose conversation is it?**
 
 My call was to let the number move and keep the messages with their original owner. I’d rather give a returning customer a duplicate contact record than give a stranger their chat history.
-
-I still enjoy building interfaces. These days, the part that keeps me curious is everything that has to go right for a single line of text to be trustworthy.
 
 ## What I work on
 
@@ -61,7 +61,9 @@ A shopkeeper can make the first sale before setting up a catalog. BillKhata lear
 
 ## How I work with AI
 
-I often have one agent implement a change and another review it with fresh context. My part is deciding which trade-offs matter to the customer, questioning the proposed design, and looking for a test that could prove us wrong.
+One agent writes the patch. A second reviews it. The first fixes the findings. I get a message asking me to settle a disagreement between two colleagues who both bill by the token.
+
+Somewhere along the way, I accidentally became middle management.
 
 When I catch myself repeating an instruction, I look for a way to turn it into a check. For example, before an agent can reply “fixed in this commit” on a pull request, our review tooling verifies that the commit is actually on the remote branch.
 
@@ -73,6 +75,23 @@ A request locked a database row on one connection, then tried to save it on anot
 The tests passed because they wrapped everything in one transaction. The test setup had quietly removed the second connection.
 
 The regression test needed committed data, two connections, and a deadline. Now when I see a long list of passing tests, I ask myself, **“What did the test setup make impossible?”**
+
+</details>
+
+## Five opinions I’ll defend in a code review
+
+- Retrying a payment without an idempotency key is a great way to test your refund process.
+- The best place to wait for an HTTP response is outside a database transaction.
+- Before adding a queue, decide what happens when it fills up.
+- If the support team needs a developer to run a command every Friday, that’s a missing button.
+- Every abstraction should come with the name of the problem it solved.
+
+<details>
+<summary><strong>Known issues with Parag</strong></summary>
+
+- Asks “one last question” recursively.
+- Has a workflow for simplifying workflows.
+- Will happily delete a week’s work. May need a short walk first.
 
 </details>
 
@@ -96,3 +115,15 @@ I write about AI, databases, and the kind of engineering judgment I look for in 
 | Delivery and observability | Google Cloud, Docker, GitHub Actions, OpenTelemetry, SigNoz, k6 |
 
 Building an AI product? [Tell me on LinkedIn](https://www.linkedin.com/in/parag-rudani/) about the first thing you decided the model **wasn’t allowed to do**. For Replyly, it was pressing Send.
+
+---
+
+<p align="center"><strong>I write code for a living. I delete code for personal satisfaction.</strong></p>
+
+<p align="center">
+  <img src="./art/reviewer.png" width="216" alt="The orange cat from the banner reviewing code on a laptop and giving it a red X.">
+  <br>
+  <strong>Last reviewed by the cat.</strong>
+  <br>
+  <em>Requested changes. Refused to elaborate.</em>
+</p>
