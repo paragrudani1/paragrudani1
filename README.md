@@ -1,40 +1,58 @@
-# 👋 Hi, I’m Parag Rudani  
+# Parag Rudani
 
-I’m a **Backend Engineer** (5+ yrs) passionate about designing **scalable systems** and building **AI-powered solutions**. I specialize in backend architecture, cloud-native deployments, and integrating **LLMs into real-world applications**.  
+**Backend engineer working on messaging, billing, and applied AI.**
 
-💡 I enjoy turning complex problems into clean, reliable solutions — from **high-throughput messaging systems (1M+ msgs/day)** to **RAG-based chatbots and automation agents** that save businesses time and drive impact.  
+I build systems for businesses that talk to customers across WhatsApp, Instagram, and Messenger. My favorite engineering problems start with a product question.
 
----
+> If a phone number changes hands, what should move with it?
 
-### 🛠️ Tech Stack
-- **Languages & Frameworks:** Python (FastAPI, Flask), Node.js, TypeScript, React  
-- **Databases:** PostgreSQL, Redis, MongoDB  
-- **AI/LLMs:** LangChain, RAG pipelines, vector DBs (FAISS, Pinecone), AI agents  
-- **Cloud & DevOps:** GCP (Cloud Run, Pub/Sub), Docker, CI/CD  
-- **Realtime Systems:** WebSockets, WebRTC  
+The number can move. The customer's conversation history stays with the customer. That distinction shapes how I think about identity, data ownership, and what a system should do when the evidence is incomplete.
 
----
+## Things I've built
 
-### 🚀 Highlighted Projects
-- **WhatsApp Chatbot Platform** – Scaled to **1M+ messages/day**, multi-tenant architecture, Redis + PostgreSQL.  
-- **RAG Chatbot** – Retrieval-Augmented chatbot with embeddings + LLMs for context-rich responses.  
-- **AI Automation Agents** – Multi-agent system generating social content calendars, saving **70%+ manual effort**.  
-- **AI Broadcast Engine** – Smart scheduling + template-based messaging, boosting conversions by **30%**.  
+<table>
+<tr>
+<td width="76" align="center"><img src="https://raw.githubusercontent.com/paragrudani1/replyly/main/assets/icon.svg" width="48" alt=""></td>
+<td>
 
----
+**[Replyly](https://github.com/paragrudani1/replyly)** · Android · Kotlin
 
-### 📫 Let’s Connect
-- [LinkedIn](https://linkedin.com/in/parag-rudani)  
-- [X (Twitter)](https://x.com/paragrudani)  
-- [Medium](https://medium.com/@paragrudani)  
-- [GitHub](https://github.com/paragrudani1)  
+An AI writing assistant that suggests three replies above the keyboard. It can put a draft in the text field. Only you can send it.
 
----
-✨ *Always exploring how to make backend systems smarter, faster, and more human with AI.*  
-</a>
-&nbsp;
-</p>
+[How the no-send rule is tested](https://github.com/paragrudani1/replyly/blob/main/app/src/test/kotlin/com/paragrudani/replyly/invariants/InvariantsTest.kt) · [How repeated messages are tested](https://github.com/paragrudani1/replyly/blob/main/app/src/test/kotlin/com/paragrudani/replyly/history/HistoryMergePropertyTest.kt)
 
-[![GitHub Streak](http://github-readme-streak-stats.herokuapp.com?user=paragrudani1&theme=tokyonight_duo&hide_border=false)](https://git.io/streak-stats)
+</td>
+</tr>
+<tr>
+<td width="76" align="center"><img src="https://raw.githubusercontent.com/paragrudani1/shotkeeper/main/design/icon/AppIcon.svg" width="48" alt=""></td>
+<td>
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=paragrudani1&layout=compact&theme=transparent&card_width=450&title_color=fff)](https://github.com/anuraghazra/github-readme-stats)&nbsp; &nbsp;[![Parags's wakatime stats](https://github-readme-stats.vercel.app/api/wakatime?username=paragrudani&langs_count=5&theme=transparent&custom_title=My%20All%20time%20stats&layout=compact&title_color=fff)](https://github.com/anuraghazra/github-readme-stats)
+**[Shotkeeper](https://github.com/paragrudani1/shotkeeper)** · macOS · Swift
+
+A menu bar app that names and indexes screenshots. You can find a screenshot by remembering a few words that appeared in it, even if you forgot the filename.
+
+[SQLite search index](https://github.com/paragrudani1/shotkeeper/blob/main/Sources/ShotkeeperCore/Index/ScreenshotIndex.swift) · [Renaming without overwriting files](https://github.com/paragrudani1/shotkeeper/blob/main/Sources/ShotkeeperCore/Files/NoReplaceRename.swift)
+
+</td>
+</tr>
+<tr>
+<td width="76" align="center"><img src="https://raw.githubusercontent.com/paragrudani1/bill-khata/main/assets/icon.png" width="48" alt=""></td>
+<td>
+
+**[BillKhata](https://github.com/paragrudani1/bill-khata)** · TypeScript · SQLite
+
+An offline billing app for Indian shopkeepers. It creates GST invoices without a network connection and keeps amounts in integer paise.
+
+[How BillKhata handles money](https://github.com/paragrudani1/bill-khata/blob/main/src/utils/money.ts)
+
+</td>
+</tr>
+</table>
+
+## How I work
+
+I use coding agents to explore designs, implement changes, and review patches. I spend my review time on the cases where a plausible answer can still hurt a customer. Could a retry charge someone twice? Could a delayed event undo a newer decision?
+
+One lesson I keep coming back to is that a test can hide the very condition it needs to exercise. If a bug takes two database connections to reproduce, a test that shares one transaction can stay green all day.
+
+**Daily tools** &nbsp; TypeScript · Node.js · Python · PostgreSQL · Redis · Docker · Google Cloud
